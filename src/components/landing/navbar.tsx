@@ -15,8 +15,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { LogOut, Shield, User } from "lucide-react";
 import Image from "next/image";
+import { Locale } from "../../../i18n-config";
+import LangSelect from "../LangSelect";
+import { getLinkAddress } from "@/lib/get-link-address";
 
-const Navbar = () => {
+const Navbar = ({ lang }: { lang: Locale }) => {
   const { signOut, useSession } = authClient;
   const { data: session } = useSession();
 
@@ -100,17 +103,22 @@ const Navbar = () => {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56" align="end" forceMount>
                   <DropdownMenuLabel className="font-normal">
-                    <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium leading-none">
-                        {session.user.name || "User"}
-                      </p>
-                      <p className="text-xs leading-none text-muted-foreground">
-                        {session.user.email
-                          ? session.user.email.replace(/^[^@]+/, "***")
-                          : ""}
-                      </p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">
+                          {session.user.name || "User"}
+                        </p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                          {session.user.email
+                            ? session.user.email.replace(/^[^@]+/, "***")
+                            : ""}
+                        </p>
+                      </div>
+
+                      <LangSelect lang={lang} />
                     </div>
                   </DropdownMenuLabel>
+
                   <DropdownMenuSeparator />
 
                   <DropdownMenuItem asChild>
@@ -123,7 +131,11 @@ const Navbar = () => {
                   {/* Admin Panel Link - Only show for admin users */}
                   {isAdmin && (
                     <DropdownMenuItem asChild>
-                      <Link href="/admin" className="cursor-pointer">
+                      {/* <Link href="/admin" className="cursor-pointer"> */}
+                      <Link
+                        href={getLinkAddress(lang, "/admin")}
+                        className="cursor-pointer"
+                      >
                         <Shield className="mr-2 h-4 w-4" />
                         Admin Panel
                       </Link>
@@ -131,6 +143,7 @@ const Navbar = () => {
                   )}
 
                   <DropdownMenuSeparator />
+
                   <DropdownMenuItem
                     onClick={() => signOut()}
                     className="cursor-pointer text-destructive focus:text-destructive"

@@ -1,0 +1,9 @@
+{
+  "server-component": {
+    "welcome": "خوش آمدید"
+  },
+  "counter": {
+    "increment": "Increment",
+    "decrement": "Decrement"
+  }
+}

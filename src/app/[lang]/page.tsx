@@ -1,3 +1,5 @@
+import { getDictionary } from "@/lib/get-dictionary";
+import { Locale } from "@/../i18n-config";
 import React from "react";
 import Navbar from "@/components/landing/navbar";
 import {
@@ -12,7 +14,11 @@ import { Shield, Users, Database, Palette } from "lucide-react";
 import Link from "next/link";
 import { Hero } from "@/components/ui/animated-hero";
 
-const HomePage = () => {
+const HomePage = async (props: { params: Promise<{ lang: Locale }> }) => {
+  const { lang } = await props.params;
+
+  const dictionary = await getDictionary(lang);
+
   const features = [
     {
       icon: <Shield className="h-5 w-5" />,
@@ -73,7 +79,13 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Navbar lang={lang}/>
+
+      <p>Current locale: {lang}</p>
+      <p>
+        This text is rendered on the server:{" "}
+        {dictionary["server-component"].welcome}
+      </p>
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
         {/* Hero Section */}
