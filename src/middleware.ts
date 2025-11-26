@@ -27,17 +27,17 @@ function getLocale(request: NextRequest): string | undefined {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
+  
   const pathnameIsMissingLocale = i18n.locales.every(
     (locale) =>
       !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`,
   );
-
+  
   // Redirect if there is no locale
   if (pathnameIsMissingLocale) {
     
     const locale = getLocale(request);
-
+    
     // e.g. incoming request is /products
     // The new URL is now /en-US/products
     return NextResponse.redirect(
@@ -47,23 +47,23 @@ export async function middleware(request: NextRequest) {
       ),
     );
   }
-
+  
   // Get authentication status for all routes
   const sessionCookie = getSessionCookie(request);
-
+  
   // If user is already logged in and trying to access auth pages, redirect to dashboard
   if (sessionCookie && pathname.startsWith("/auth/")) {
     return NextResponse.redirect(new URL(DEFAULT_LOGIN_REDIRECT, request.url));
   }
-
+  
   // Allow access to public paths without authentication
   if (isPublicPath(pathname)) {
     return NextResponse.next();
   }
-
+  
   // For protected paths, check authentication
   if (!sessionCookie) {
-    return NextResponse.redirect(new URL("/auth/login", request.url));
+    return NextResponse.redirect(new URL("/en/auth/login", request.url));
   }
 
   return NextResponse.next();

@@ -7,10 +7,10 @@
 
 export const publicPathsConfig = {
   // Exact paths that should be publicly accessible
-  exactPaths: ["/"],
+  exactPaths: ["/en/"],
 
   // Path prefixes - any path starting with these will be public
-  prefixes: ["/docs/", "/auth/", "/api/auth/"],
+  prefixes: ["/docs/", "/en/auth/", "/en/api/auth/"],
 };
 
 export function isPublicPath(pathname: string): boolean {

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-const AdminPage = async () => {
-  redirect("/admin/users");
+const AdminPage = () => {
+  redirect("/en/admin/users");
 };
 
 export default AdminPage;
